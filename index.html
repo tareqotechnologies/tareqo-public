@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <!--
+    SEC-06: a Content Security Policy é aplicada por boot.js (meta inserida
+    no <head> antes de qualquer outro script), e não aqui, porque o modo de
+    desenvolvimento do Flutter (flutter run -d chrome) injeta um script inline
+    que a política bloquearia. Em localhost a CSP fica desligada (forçar com
+    ?csp=1). A mesma política está em web/_headers para um alojamento com
+    cabeçalhos (test/web/security_headers_test.dart).
+  -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="TAREQO — gestão empresarial multi-tenant (estoque, vendas, fiado, compras e relatórios).">
+  <meta name="theme-color" content="#0A0E15">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="TAREQO">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Favicon: SVG vetorial do ícone oficial (nítido em qualquer tamanho) + PNG como fallback -->
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png"/>
+  <link rel="icon" type="image/png" href="icons/favicon.png"/>
+
+  <title>TAREQO</title>
+  <script src="boot.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* Mesmo canvas e monograma do splash nativo, sem fonte externa. */
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #F0F1F5;
+      color: #0A0E15;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #F0F1F5;
+    }
+    #splash img {
+      display: block;
+      width: 144px;
+      height: 144px;
+    }
+    /* Indicador de carregamento (PERF-03): numa rede móvel lenta o 1.º
+       carregamento demora — uma barra fina mostra que a app está a abrir.
+       Só CSS (sem JS nem fonte); movimento reduzido = barra estática. */
+    #splash .progress {
+      position: relative;
+      overflow: hidden;
+      width: 120px;
+      height: 2px;
+      border-radius: 1px;
+      background: rgba(10, 14, 21, 0.12);
+    }
+    #splash .progress::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 40%;
+      border-radius: 1px;
+      background: #0A0E15;
+      animation: tq-progress 1.2s ease-in-out infinite;
+    }
+    @keyframes tq-progress {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .progress::after { animation: none; width: 100%; opacity: 0.4; }
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body, #splash { background: #0A0E15; color: #FFFFFF; }
+      #splash .progress { background: rgba(255, 255, 255, 0.16); }
+      #splash .progress::after { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" role="status" aria-label="TAREQO">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="icons/splash-dark.png">
+      <img src="icons/splash-light.png" alt="TAREQO" width="144" height="144">
+    </picture>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
